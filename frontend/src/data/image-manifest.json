@@ -1,0 +1,44 @@
+{
+  "fashion": {
+    "src": "/images/projects/fashion.webp",
+    "width": 1600,
+    "height": 820,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABQAwCdASoUAAoAPwFqrk8rJiQiMAgBYCAJZwDE2CzbpIUMkAD+66yq/vY91NMzDZ4YoOeUEE/2OnJInSlWIfadffjLUXFAAAA="
+  },
+  "logistics": {
+    "src": "/images/projects/logistics.webp",
+    "width": 1600,
+    "height": 797,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACQAwCdASoUAAoAPwFwrk+rJqQiMAgBYCAJZQAAW+nRrydmuKegAP7aK3ybRHvCLgC7UEGX+WwF7WE2xtfJFRDjUuVwZxKTklOAAA=="
+  },
+  "portfolio": {
+    "src": "/images/projects/portfolio.webp",
+    "width": 1600,
+    "height": 819,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAwCdASoUAAoAPwFqrU8rJaQiMAgBYCAJQAALfZ3EjEJgOdwnoAAA/tD+g3ekhg3NbZtYxi/T/MOekjMrUlTv7T/nO/wUXKa5MNJPOj5rM3p/+u8gmNMxn05eAA=="
+  },
+  "gadget": {
+    "src": "/images/projects/gadget.webp",
+    "width": 1600,
+    "height": 818,
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwAgCdASoUAAoAA8BgJYwAAuUiTzQIU7+lZAD+9tIvPh1viMXGD/pQCWXVueGPT61qym701y7HluKLbTXfLfcre1WijgdcvUu6mAAA"
+  },
+  "ecommerce": {
+    "src": "/images/projects/ecommerce.webp",
+    "width": 765,
+    "height": 444,
+    "blurDataURL": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABQBACdASoUAAwAPwFqrU8rJiQiMAgBYCAJYwAD5eoHCNE80lGg+mP8RBQAAPzZUqdKPO+11bmrN84fbHj2h89NmX2qenmu1yIe1uQgzwBoS2Eh1CuN6hIfHa/ABQ48EFXeywEOUP1pjy8MZLsyeBX1J34wsiv2DzZD21YadkCPoyUxei/ho5MqhJm1+AAA"
+  },
+  "barber": {
+    "src": "/images/projects/barber.webp",
+    "width": 1600,
+    "height": 893,
+    "blurDataURL": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQBACdASoUAAsAPwFqrk8rJiQiMAgBYCAJYgCdMoADYH4RlCv5aTkLP3NAAP7TMQaqIdun1zUGzlMFDEBrQi7SLddQDsTGgY99aRg98d2/xaDKxZ812nXNQEugiC9Mapb6MD6M+xI9ibSl6GGAuLXF/AAAAA=="
+  },
+  "logo": {
+    "src": "/images/brand/eddie-mark.webp",
+    "width": 512,
+    "height": 512,
+    "blurDataURL": "data:image/webp;base64,UklGRnABAABXRUJQVlA4WAoAAAAQAAAAEwAAEwAAQUxQSK0AAAABgJtt27Hnvn/bdqvYxgI/uti21Tqp3Lpil8rJAOk8QoawMUBETAB+PUl+iSDBz1EAcSQsgOAzJJzd+0cTPpAfifTFPc16RflIoQzvE+qNq715rRyarGId+EaA1MOLaP/MzNJqLD7wke9+vGGrrbVqYizseI+wX6735wcq53a2u0C8T3/JwcPj/dlKW9wnAFvL1Wx2T9SKzxL01o+nCMDPgAIYVCDxRQLE10n8jwBWUDggnAAAAFAEAJ0BKhQAFAA/AXayU6snJKKoCAFgIAlqAMZBi0BxJOKE0Un98lnyFAAA/sNca+PaKwbc0xgDwSPnQqSYPILg/NJoEpMpXEHdnfBtq7hwYWqB3Oz3pBwCFfjiws4MahwSHKPyHzA9xSvCJDUCSo5liHLah4F8dI//75iRj638lN+9e4Lkf3cjGpw/MU4Odt///gKe5H/71oAAAA=="
+  }
+}

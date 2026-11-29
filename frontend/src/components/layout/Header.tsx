@@ -1,0 +1,161 @@
+"use client";
+
+import Link from "next/link";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ModeToggle } from "@/components/layout/ModeToggle";
+import { ButtonLink } from "@/components/ui/Button";
+import { navigation } from "@/data/navigation";
+import { cn } from "@/lib/utils";
+
+export function Header() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const firstLinkRef = useRef<HTMLAnchorElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  const closeMenu = useCallback((returnFocus = false) => {
+    setOpen(false);
+    if (returnFocus) {
+      window.requestAnimationFrame(() => menuButtonRef.current?.focus());
+    }
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 18);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeMenu(true);
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    const focusTimer = window.setTimeout(() => firstLinkRef.current?.focus(), 80);
+
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+      window.clearTimeout(focusTimer);
+    };
+  }, [open, closeMenu]);
+
+  return (
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition-all duration-500",
+        scrolled
+          ? "border-b border-line/70 bg-ink/82 backdrop-blur-xl"
+          : "border-b border-transparent bg-transparent",
+      )}
+    >
+      <div className="page-shell flex h-[4.5rem] items-center justify-between gap-4 sm:h-20">
+        <Link
+          href="/"
+          className="group flex items-center gap-3 rounded-full focus-visible:outline-none"
+          aria-label="EM, Eddie Mich — home"
+        >
+          <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] font-display text-[0.72rem] font-bold tracking-[-0.06em] text-white transition-colors group-hover:border-accent/40">
+            <span className="absolute inset-0 bg-gradient-to-br from-accent/25 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+            <span className="relative">EM</span>
+          </span>
+          <span className="hidden flex-col leading-none sm:flex">
+            <span className="font-display text-sm font-semibold tracking-[-0.02em] text-white">
+              Eddie Mich
+            </span>
+            <span className="mt-1 font-mono text-[0.55rem] uppercase tracking-[0.18em] text-muted">
+              Full-stack developer
+            </span>
+          </span>
+        </Link>
+
+        <nav
+          className="hidden items-center gap-1 lg:flex"
+          aria-label="Primary navigation"
+        >
+          {navigation.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="rounded-full px-3.5 py-2 text-sm text-white/60 transition-colors hover:bg-white/[0.05] hover:text-white"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2.5">
+          <ModeToggle className="hidden sm:inline-flex" />
+          <ButtonLink
+            href="/#contact"
+            size="sm"
+            className="hidden md:inline-flex"
+          >
+            Start a project
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </ButtonLink>
+          <button
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setOpen((current) => !current)}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            aria-label={open ? "Close navigation" : "Open navigation"}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white/[0.035] text-white/75 transition hover:border-white/25 hover:text-white lg:hidden"
+          >
+            {open ? (
+              <X className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Menu className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+        </div>
+      </div>
+
+      {open ? (
+        <div
+          className="menu-overlay fixed inset-0 top-[4.5rem] z-40 bg-ink/70 backdrop-blur-md sm:top-20 lg:hidden"
+          onClick={() => closeMenu(true)}
+        >
+          <nav
+            id="mobile-navigation"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            className="menu-panel mx-4 mt-3 overflow-hidden rounded-3xl border border-line bg-panel/95 shadow-2xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+              <div className="flex flex-col p-3">
+                {navigation.map((item, index) => (
+                  <Link
+                    key={item.href}
+                    ref={index === 0 ? firstLinkRef : undefined}
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className="flex items-center justify-between rounded-2xl px-4 py-3.5 text-lg text-white/75 transition hover:bg-white/[0.05] hover:text-white"
+                  >
+                    {item.label}
+                    <span className="font-mono text-[0.6rem] text-muted">
+                      0{index + 1}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            <div className="flex items-center justify-between gap-3 border-t border-line/70 p-4">
+              <ModeToggle />
+              <ButtonLink href="/#contact" size="sm" onClick={() => setOpen(false)}>
+                Start a project
+              </ButtonLink>
+            </div>
+          </nav>
+        </div>
+      ) : null}
+    </header>
+  );
+}
