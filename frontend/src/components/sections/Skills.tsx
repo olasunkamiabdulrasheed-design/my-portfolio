@@ -13,9 +13,9 @@ import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import {
-  currentStack,
   serviceGroups,
   skillGroups,
+  stackApproach,
 } from "@/data/skills";
 import { cn } from "@/lib/utils";
 import type { IconKey } from "@/types";
@@ -100,22 +100,20 @@ export function Skills({ full = false }: { full?: boolean }) {
         </div>
 
         <Reveal delay={0.1}>
-          <div className="mt-4 flex flex-col gap-4 rounded-2xl border border-accent/20 bg-accent/[0.055] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="mt-4 grid gap-5 rounded-2xl border border-accent/20 bg-accent/[0.055] p-5 sm:p-6 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>
-              <p className="eyebrow text-accent-soft">Current build stack</p>
-              <p className="mt-2 max-w-xl text-sm leading-6 text-white/60">
-                This portfolio is the working proof: a React and TypeScript
-                frontend, built with Next.js and Tailwind CSS, structured for a
-                Django API in Phase 2.
+              <p className="eyebrow text-accent-soft">How I choose the stack</p>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-white/60">
+                {stackApproach}
               </p>
             </div>
-            <div className="flex flex-wrap gap-2">
-              {currentStack.map((item) => (
-                <Badge key={item} variant="accent">
-                  {item}
-                </Badge>
-              ))}
-            </div>
+            <Link
+              href="/work"
+              className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-white transition hover:text-accent-soft"
+            >
+              See the stacks in context
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </Reveal>
       </div>

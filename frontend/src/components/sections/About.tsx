@@ -103,7 +103,42 @@ export function About() {
             ))}
           </div>
 
-          <Reveal delay={0.1}>
+          <Reveal delay={0.12}>
+            <div className="rounded-2xl border border-line/80 bg-panel/55 p-5 sm:p-6">
+              <p className="eyebrow">Engineering practice</p>
+              <div className="mt-4 grid gap-x-6 gap-y-5 sm:grid-cols-2">
+                {[
+                  {
+                    title: "System design",
+                    body: "Model the data and the core flow before choosing components. Keep boundaries explicit and the first version small enough to reason about.",
+                  },
+                  {
+                    title: "API and integration",
+                    body: "Design request and response contracts that are predictable, typed where possible, and easy to replace when the backend changes.",
+                  },
+                  {
+                    title: "Quality and accessibility",
+                    body: "Keyboard paths, semantic markup, reduced motion, and responsive behavior are part of the build, not a final cleanup pass.",
+                  },
+                  {
+                    title: "Performance and delivery",
+                    body: "Measure before optimizing, remove unnecessary client work, and ship the smallest useful version before adding weight.",
+                  },
+                ].map((item) => (
+                  <div key={item.title}>
+                    <h3 className="text-sm font-semibold text-white/85">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-5 text-muted">
+                      {item.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.16}>
             <div className="flex flex-col gap-4 rounded-2xl border border-line/80 bg-white/[0.02] p-4 sm:flex-row sm:items-center">
               <span className="flex h-14 w-14 min-w-0 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1.5">
                 <Image

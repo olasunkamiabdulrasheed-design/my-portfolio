@@ -120,6 +120,55 @@ export default function ServicesPage() {
 
       <section
         className="border-t border-line/60 py-16 sm:py-20"
+        aria-labelledby="standards-heading"
+      >
+        <div className="page-shell">
+          <Reveal>
+            <p className="eyebrow">Engineering standards</p>
+            <h2
+              id="standards-heading"
+              className="mt-3 max-w-2xl text-3xl font-semibold text-white sm:text-4xl"
+            >
+              The parts that should not depend on the stack.
+            </h2>
+          </Reveal>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              [
+                "Architecture",
+                "Boundaries and data flow are decided before the interface is polished.",
+              ],
+              [
+                "Contracts",
+                "API shapes and content types stay predictable so the frontend can evolve safely.",
+              ],
+              [
+                "Accessibility",
+                "Semantic markup, keyboard paths, focus handling, and reduced motion are built in.",
+              ],
+              [
+                "Maintainability",
+                "Readable components, centralized data, and clear handover notes over clever abstractions.",
+              ],
+            ].map(([title, body], index) => (
+              <Reveal key={title} delay={0.04 * index}>
+                <div className="h-full rounded-2xl border border-line/80 bg-white/[0.02] p-5">
+                  <p className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-accent-soft">
+                    0{index + 1}
+                  </p>
+                  <h3 className="mt-3 text-sm font-semibold text-white/85">
+                    {title}
+                  </h3>
+                  <p className="mt-2 text-xs leading-5 text-muted">{body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="border-t border-line/60 py-16 sm:py-20"
         aria-labelledby="services-cta-heading"
       >
         <div className="page-shell grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">

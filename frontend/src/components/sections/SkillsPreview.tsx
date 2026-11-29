@@ -1,9 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
-import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { currentStack, skillGroups } from "@/data/skills";
+import { skillGroups, stackApproach } from "@/data/skills";
 
 export function SkillsPreview() {
   return (
@@ -51,15 +50,13 @@ export function SkillsPreview() {
         </div>
 
         <Reveal delay={0.1}>
-          <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl border border-accent/20 bg-accent/[0.055] px-5 py-4">
-            <p className="mr-2 font-mono text-[0.56rem] uppercase tracking-[0.14em] text-accent-soft">
-              Current build
+          <div className="mt-4 rounded-2xl border border-accent/20 bg-accent/[0.055] px-5 py-4">
+            <p className="font-mono text-[0.56rem] uppercase tracking-[0.14em] text-accent-soft">
+              How I choose the stack
             </p>
-            {currentStack.map((item) => (
-              <Badge key={item} variant="accent">
-                {item}
-              </Badge>
-            ))}
+            <p className="mt-2 max-w-4xl text-sm leading-6 text-white/60">
+              {stackApproach}
+            </p>
           </div>
         </Reveal>
       </div>

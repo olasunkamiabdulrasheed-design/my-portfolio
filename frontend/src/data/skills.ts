@@ -43,17 +43,17 @@ export const skillGroups: SkillGroup[] = [
     id: "data",
     label: "Databases",
     description:
-      "Relational and non-relational storage, modeled per project.",
+      "Relational and non-relational storage, querying, and schema thinking.",
     icon: "database",
-    items: ["SQLite", "MySQL", "PostgreSQL", "NoSQL"],
+    items: ["SQL", "SQLite", "MySQL", "PostgreSQL", "NoSQL"],
   },
   {
     id: "tooling",
     label: "Tools",
     description:
-      "Version control, collaboration, and deployment workflow.",
+      "Version control, API testing, containers, and deployment workflow.",
     icon: "git",
-    items: ["Git", "GitHub", "Vercel"],
+    items: ["Git", "GitHub", "Docker", "Postman", "Vercel", "npm"],
   },
 ];
 
@@ -92,4 +92,5 @@ export const serviceGroups: SkillGroup[] = [
   },
 ];
 
-export const currentStack = ["React", "TypeScript", "Next.js", "Tailwind CSS"];
+export const stackApproach =
+  "The stack follows the job: React and Next.js for interface-heavy products, Django and DRF for structured APIs, Flask or Node.js for smaller services, React Native and Expo for mobile, and the database the data actually needs — not a template applied to every project.";

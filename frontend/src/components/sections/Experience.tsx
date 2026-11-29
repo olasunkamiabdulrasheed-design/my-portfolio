@@ -1,4 +1,12 @@
-import { ArrowUpRight, Check, CircleAlert } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  CircleAlert,
+  Gauge,
+  Layers3,
+  Plug,
+  ShieldCheck,
+} from "lucide-react";
 import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -122,6 +130,62 @@ export function Experience() {
             </div>
           </div>
         </div>
+
+        <Reveal delay={0.1}>
+          <div className="mt-14 border-t border-line/70 pt-10">
+            <div className="max-w-2xl">
+              <p className="eyebrow">Engineering practice</p>
+              <h3 className="mt-3 text-2xl font-semibold text-white sm:text-3xl">
+                How the work is engineered.
+              </h3>
+              <p className="mt-3 text-sm leading-6 text-muted">
+                Capability areas applied across the project work, independent of
+                any employment claim. The case studies show where each one
+                appears.
+              </p>
+            </div>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              {[
+                {
+                  icon: Layers3,
+                  title: "Architecture and data flow",
+                  body: "Layered interfaces, explicit application boundaries, and data models shaped around the product flow.",
+                },
+                {
+                  icon: Plug,
+                  title: "APIs and integration",
+                  body: "Predictable endpoints and contracts, with Django REST Framework or smaller Flask/Node services where they fit.",
+                },
+                {
+                  icon: ShieldCheck,
+                  title: "Quality and accessibility",
+                  body: "Semantic markup, keyboard paths, reduced-motion handling, and responsive layouts tested across widths.",
+                },
+                {
+                  icon: Gauge,
+                  title: "Performance and delivery",
+                  body: "Less client JavaScript, measured changes, static generation where possible, and a clean handover.",
+                },
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.title}
+                    className="rounded-2xl border border-line/80 bg-panel/55 p-5"
+                  >
+                    <Icon className="h-4.5 w-4.5 text-accent-soft" aria-hidden="true" />
+                    <h4 className="mt-3 text-sm font-semibold text-white/85">
+                      {item.title}
+                    </h4>
+                    <p className="mt-1.5 text-xs leading-5 text-muted">
+                      {item.body}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </Reveal>
       </div>
 
       <div className="page-shell client-only">

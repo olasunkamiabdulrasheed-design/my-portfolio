@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import { CornerDownLeft, Terminal as TerminalIcon } from "lucide-react";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
-import { currentStack, skillGroups } from "@/data/skills";
+import { skillGroups } from "@/data/skills";
 import { useMode } from "@/hooks/useMode";
 import { cn } from "@/lib/utils";
 import type { Mode } from "@/types";
@@ -114,8 +114,12 @@ export function Terminal() {
         );
         break;
       case "stack":
-        push("output", `Current build stack: ${currentStack.join(", ")}`);
-        push("output", "Core stack: Django, Python, JavaScript, Tailwind CSS, SQL, Git");
+        push(
+          "output",
+          skillGroups
+            .map((group) => `${group.label}: ${group.items.join(", ")}`)
+            .join("\n"),
+        );
         break;
       case "projects":
       case "ls":

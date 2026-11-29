@@ -20,11 +20,11 @@ and PostgreSQL database are planned for Phase 2.
 | `/` | Concise overview with featured work, lab preview, and contact CTA |
 | `/about` | Background, working principles, and engineering mindset |
 | `/skills` | Full technical profile grouped by frontend, mobile, backend, databases, and tools |
-| `/experience` | Project-led engineering record and delivery approach |
+| `/experience` | Project record, delivery approach, and engineering-practice areas |
 | `/work` | Complete verified project directory plus the unverified inventory |
 | `/work/[slug]` | Individual project case study with per-project stack and links |
 | `/lab` | Interactive terminal and architecture explorer |
-| `/services` | Service shapes, delivery process, and inquiry path |
+| `/services` | Service shapes, delivery process, engineering standards, and inquiry path |
 | `/contact` | Contact details and the validated inquiry form |
 
 Legacy `/projects` URLs permanently redirect to `/work`.
@@ -127,6 +127,7 @@ return HTTP 404 and log one resource error.
 ## Content and honesty rules
 
 - Six projects from the original portfolio have screenshots and reported stacks.
+- The confirmed tooling profile includes SQL, SQLite, MySQL, PostgreSQL, NoSQL, Git, GitHub, Docker, Postman, Vercel, and npm. Project stacks only include tools documented for that project.
 - Projects named in the current brief but without verified source material are
   listed in the inventory and marked for input.
 - Live URLs, repository URLs, employment history, social profiles, and outcome
