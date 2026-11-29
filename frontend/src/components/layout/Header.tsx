@@ -58,7 +58,7 @@ export function Header() {
       <div className="page-shell flex h-[4.5rem] items-center justify-between gap-4 sm:h-20">
         <Link
           href="/"
-          className="group flex items-center gap-3 rounded-full focus-visible:outline-none"
+          className="group flex items-center gap-3 rounded-full"
           aria-label="EM, Eddie Mich — home"
         >
           <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] font-display text-[0.72rem] font-bold tracking-[-0.06em] text-white transition-colors group-hover:border-accent/40">
@@ -130,6 +130,27 @@ export function Header() {
             aria-label="Mobile navigation"
             className="menu-panel mx-4 mt-3 overflow-hidden rounded-3xl border border-line bg-panel/95 shadow-2xl"
             onClick={(event) => event.stopPropagation()}
+            onKeyDown={(event) => {
+              if (event.key !== "Tab") return;
+
+              const focusable = Array.from(
+                event.currentTarget.querySelectorAll<HTMLElement>(
+                  'a[href], button:not([disabled])',
+                ),
+              );
+              if (focusable.length === 0) return;
+
+              const first = focusable[0];
+              const last = focusable[focusable.length - 1];
+
+              if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+              } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+              }
+            }}
           >
               <div className="flex flex-col p-3">
                 {navigation.map((item, index) => (

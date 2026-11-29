@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { ModeProvider } from "@/hooks/useMode";
+import { profile } from "@/data/profile";
 import "./globals.css";
 
 const inter = Inter({
@@ -81,6 +82,23 @@ export const metadata: Metadata = {
   },
 };
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Eddie Mich",
+  url: siteUrl,
+  jobTitle: "Full-Stack Developer",
+  email: `mailto:${profile.email}`,
+  knowsAbout: [
+    "Django",
+    "Python",
+    "JavaScript",
+    "Tailwind CSS",
+    "SQL",
+    "Full-stack web development",
+  ],
+};
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -99,6 +117,10 @@ export default function RootLayout({
         <noscript>
           <style>{`.reveal{opacity:1;transform:none}`}</style>
         </noscript>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <ModeProvider>
           <a
             href="#main-content"

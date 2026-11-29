@@ -14,7 +14,7 @@ interface ProjectCardProps {
 export function ProjectCard({ project, className, priority }: ProjectCardProps) {
   return (
     <Link
-      href={`/projects/${project.slug}`}
+      href={`/work/${project.slug}`}
       className={cn(
         "group relative flex flex-col overflow-hidden rounded-[1.6rem] border border-line/80 bg-panel/70 transition-all duration-500 hover:-translate-y-1 hover:border-white/20 hover:bg-panel",
         className,

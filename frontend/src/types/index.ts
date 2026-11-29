@@ -6,7 +6,8 @@ export type IconKey =
   | "database"
   | "git"
   | "layers"
-  | "sparkles";
+  | "sparkles"
+  | "smartphone";
 
 export interface ImageAsset {
   src: string;
@@ -24,6 +25,13 @@ export interface ArchitectureNode {
   tags: string[];
 }
 
+export interface ProjectStack {
+  frontend: string[];
+  backend: string[];
+  database: string[];
+  integrations: string[];
+}
+
 export interface Project {
   slug: string;
   order: string;
@@ -33,15 +41,26 @@ export interface Project {
   description: string;
   scope: string[];
   tags: string[];
+  stack: ProjectStack;
+  role: string;
+  status: string;
   signals: string[];
   image: ImageAsset;
   accent: string;
   links: {
     live: string | null;
     repo: string | null;
+    extra: Array<{ label: string; url: string }>;
   };
   evidenceNote: string;
   architecture: ArchitectureNode[];
+}
+
+export interface ProjectInventoryItem {
+  slug: string;
+  title: string;
+  note: string;
+  status: "Needs verification" | "Possible alias";
 }
 
 export interface SkillGroup {
