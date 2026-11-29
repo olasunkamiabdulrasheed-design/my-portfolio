@@ -2,32 +2,58 @@ import type { SkillGroup } from "@/types";
 
 export const skillGroups: SkillGroup[] = [
   {
-    id: "interface",
-    label: "Interface",
-    description: "Structure, style, and interaction for the browser.",
+    id: "frontend",
+    label: "Frontend",
+    description:
+      "Structure, style, and interaction for responsive browser interfaces.",
     icon: "code",
-    items: ["HTML5", "CSS3", "JavaScript", "Tailwind CSS"],
+    items: [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+    ],
   },
   {
-    id: "application",
-    label: "Application",
-    description: "Server-side logic and application structure.",
+    id: "mobile",
+    label: "Mobile",
+    description:
+      "Cross-platform mobile interfaces built with the React ecosystem.",
+    icon: "smartphone",
+    items: ["React Native", "Expo"],
+  },
+  {
+    id: "backend",
+    label: "Backend",
+    description:
+      "Server-side application logic, APIs, and data-backed workflows.",
     icon: "server",
-    items: ["Python", "Django"],
+    items: [
+      "Python",
+      "Django",
+      "Django REST Framework",
+      "Flask",
+      "Node.js",
+    ],
   },
   {
     id: "data",
-    label: "Data",
-    description: "Relational storage and query thinking.",
+    label: "Databases",
+    description:
+      "Relational and non-relational storage, modeled per project.",
     icon: "database",
-    items: ["SQL"],
+    items: ["SQLite", "MySQL", "PostgreSQL", "NoSQL"],
   },
   {
     id: "tooling",
-    label: "Tooling",
-    description: "Version control and day-to-day engineering workflow.",
+    label: "Tools",
+    description:
+      "Version control, collaboration, and deployment workflow.",
     icon: "git",
-    items: ["Git"],
+    items: ["Git", "GitHub", "Vercel"],
   },
 ];
 

@@ -51,7 +51,7 @@ export function ArchitectureExplorer() {
           </div>
         </div>
         <Link
-          href={`/projects/${project.slug}`}
+          href={`/work/${project.slug}`}
           className="inline-flex items-center gap-1.5 text-xs font-medium text-white/55 transition hover:text-white"
         >
           Open case study

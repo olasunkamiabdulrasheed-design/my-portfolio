@@ -12,8 +12,9 @@ const codeLines = [
   { indent: 0, content: <><span className="text-[#c792ea]">const</span> <span className="text-[#82aaff]">engineer</span> <span className="text-white/50">=</span> <span className="text-white/50">{"{"}</span></> },
   { indent: 1, content: <><span className="text-[#7fdbca]">name</span><span className="text-white/50">:</span> <span className="text-[#c3e88d]">&quot;Eddie Mich&quot;</span><span className="text-white/50">,</span></> },
   { indent: 1, content: <><span className="text-[#7fdbca]">role</span><span className="text-white/50">:</span> <span className="text-[#c3e88d]">&quot;Full-stack developer&quot;</span><span className="text-white/50">,</span></> },
-  { indent: 1, content: <><span className="text-[#7fdbca]">stack</span><span className="text-white/50">:</span> <span className="text-white/50">[</span><span className="text-[#c3e88d]">&quot;Django&quot;</span><span className="text-white/50">,</span> <span className="text-[#c3e88d]">&quot;Python&quot;</span><span className="text-white/50">,</span> <span className="text-[#c3e88d]">&quot;JavaScript&quot;</span><span className="text-white/50">],</span></> },
+  { indent: 1, content: <><span className="text-[#7fdbca]">stack</span><span className="text-white/50">:</span> <span className="text-white/50">[</span><span className="text-[#c3e88d]">&quot;React&quot;</span><span className="text-white/50">,</span> <span className="text-[#c3e88d]">&quot;TypeScript&quot;</span><span className="text-white/50">,</span> <span className="text-[#c3e88d]">&quot;Django&quot;</span><span className="text-white/50">,</span> <span className="text-[#c3e88d]">&quot;Python&quot;</span><span className="text-white/50">],</span></> },
   { indent: 1, content: <><span className="text-[#7fdbca]">interface</span><span className="text-white/50">:</span> <span className="text-[#c3e88d]">&quot;Tailwind CSS&quot;</span><span className="text-white/50">,</span></> },
+  { indent: 1, content: <><span className="text-[#7fdbca]">mobile</span><span className="text-white/50">:</span> <span className="text-[#c3e88d]">&quot;React Native / Expo&quot;</span><span className="text-white/50">,</span></> },
   { indent: 1, content: <><span className="text-[#7fdbca]">status</span><span className="text-white/50">:</span> <span className="text-[#c3e88d]">&quot;available&quot;</span><span className="text-white/50">,</span></> },
   { indent: 0, content: <><span className="text-white/50">{"}"};</span></> },
 ];
@@ -54,20 +55,20 @@ export function Hero() {
 
             <p className="mt-7 max-w-xl text-base leading-7 text-white/62 sm:text-lg sm:leading-8">
               {isRecruiter
-                ? "Full-stack developer building modern, scalable web applications with Django, Python, JavaScript, and Tailwind CSS. Explore the stack, the work, and the engineering decisions behind it."
+                ? "Full-stack developer building modern web and mobile applications with React, Next.js, TypeScript, Django, and Python. Explore the stack, the work, and the engineering decisions behind it."
                 : "I design and build modern web applications that turn complex workflows into clear, usable products. Start with the work, then tell me what you are building."}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <ButtonLink
-                href={isRecruiter ? "/#projects" : "/#contact"}
+                href={isRecruiter ? "/work" : "/contact"}
                 size="lg"
               >
                 {isRecruiter ? "Review selected work" : "Start a project"}
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </ButtonLink>
               <ButtonLink
-                href={isRecruiter ? "/#experience" : "/#projects"}
+                href={isRecruiter ? "/experience" : "/work"}
                 variant="secondary"
                 size="lg"
               >

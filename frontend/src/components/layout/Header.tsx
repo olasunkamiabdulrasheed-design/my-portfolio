@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ModeToggle } from "@/components/layout/ModeToggle";
@@ -9,6 +10,7 @@ import { navigation } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 
 export function Header() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
@@ -76,24 +78,36 @@ export function Header() {
         </Link>
 
         <nav
-          className="hidden items-center gap-1 lg:flex"
+          className="hidden items-center gap-1 xl:flex"
           aria-label="Primary navigation"
         >
-          {navigation.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="rounded-full px-3.5 py-2 text-sm text-white/60 transition-colors hover:bg-white/[0.05] hover:text-white"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {navigation.map((item) => {
+            const active =
+              pathname === item.href ||
+              pathname.startsWith(`${item.href}/`);
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "rounded-full px-3.5 py-2 text-sm transition-colors hover:bg-white/[0.05] hover:text-white",
+                  active
+                    ? "bg-white/[0.06] text-white"
+                    : "text-white/60",
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2.5">
           <ModeToggle className="hidden sm:inline-flex" />
           <ButtonLink
-            href="/#contact"
+            href="/contact"
             size="sm"
             className="hidden md:inline-flex"
           >
@@ -107,7 +121,7 @@ export function Header() {
             aria-expanded={open}
             aria-controls="mobile-navigation"
             aria-label={open ? "Close navigation" : "Open navigation"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white/[0.035] text-white/75 transition hover:border-white/25 hover:text-white lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white/[0.035] text-white/75 transition hover:border-white/25 hover:text-white xl:hidden"
           >
             {open ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -120,7 +134,7 @@ export function Header() {
 
       {open ? (
         <div
-          className="menu-overlay fixed inset-0 top-[4.5rem] z-40 bg-ink/70 backdrop-blur-md sm:top-20 lg:hidden"
+          className="menu-overlay fixed inset-0 top-[4.5rem] z-40 bg-ink/70 backdrop-blur-md sm:top-20 xl:hidden"
           onClick={() => closeMenu(true)}
         >
           <nav
@@ -153,24 +167,34 @@ export function Header() {
             }}
           >
               <div className="flex flex-col p-3">
-                {navigation.map((item, index) => (
-                  <Link
-                    key={item.href}
-                    ref={index === 0 ? firstLinkRef : undefined}
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className="flex items-center justify-between rounded-2xl px-4 py-3.5 text-lg text-white/75 transition hover:bg-white/[0.05] hover:text-white"
-                  >
-                    {item.label}
-                    <span className="font-mono text-[0.6rem] text-muted">
-                      0{index + 1}
-                    </span>
-                  </Link>
-                ))}
+                {navigation.map((item, index) => {
+                  const active =
+                    pathname === item.href ||
+                    pathname.startsWith(`${item.href}/`);
+
+                  return (
+                    <Link
+                      key={item.href}
+                      ref={index === 0 ? firstLinkRef : undefined}
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "flex items-center justify-between rounded-2xl px-4 py-3.5 text-lg transition hover:bg-white/[0.05] hover:text-white",
+                        active ? "bg-white/[0.05] text-white" : "text-white/75",
+                      )}
+                    >
+                      {item.label}
+                      <span className="font-mono text-[0.6rem] text-muted">
+                        0{index + 1}
+                      </span>
+                    </Link>
+                  );
+                })}
               </div>
             <div className="flex items-center justify-between gap-3 border-t border-line/70 p-4">
               <ModeToggle />
-              <ButtonLink href="/#contact" size="sm" onClick={() => setOpen(false)}>
+              <ButtonLink href="/contact" size="sm" onClick={() => setOpen(false)}>
                 Start a project
               </ButtonLink>
             </div>

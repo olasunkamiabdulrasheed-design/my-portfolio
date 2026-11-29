@@ -69,15 +69,15 @@ export function Footer() {
             <ul className="mt-5 space-y-3">
               <li>
                 <Link
-                  href="/projects"
+                  href="/work"
                   className="text-sm text-white/55 transition hover:text-white"
                 >
-                  All projects
+                  All work
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/projects/fashion-design-website"
+                  href="/work/fashion-design-website"
                   className="text-sm text-white/55 transition hover:text-white"
                 >
                   Fashion design
@@ -85,7 +85,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/projects/logistics-website"
+                  href="/work/logistics-website"
                   className="text-sm text-white/55 transition hover:text-white"
                 >
                   Logistics platform
@@ -93,7 +93,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/projects/ecommerce-platform"
+                  href="/work/ecommerce-platform"
                   className="text-sm text-white/55 transition hover:text-white"
                 >
                   E-commerce platform

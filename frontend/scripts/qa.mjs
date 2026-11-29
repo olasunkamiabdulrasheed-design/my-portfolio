@@ -107,7 +107,13 @@ async function revealAll(page) {
   await page.getByRole("button", { name: "Recruiter" }).first().click();
   await page.waitForTimeout(200);
 
-  // Terminal
+  await context.close();
+}
+
+// Engineering lab
+{
+  const { context, page } = await newPage({ width: 1440, height: 1000 });
+  await page.goto(`${base}/lab`, { waitUntil: "networkidle" });
   await page.locator("#terminal-input").scrollIntoViewIfNeeded();
   await page.locator("#terminal-input").fill("projects");
   await page.locator("#terminal-input").press("Enter");
@@ -121,7 +127,6 @@ async function revealAll(page) {
   await page.locator("#terminal-input").fill("mode recruiter");
   await page.locator("#terminal-input").press("Enter");
 
-  // Architecture explorer
   await page.getByRole("button", { name: /Logistics Website/i }).first().click();
   await page.waitForTimeout(300);
   const layer = await page
@@ -130,8 +135,14 @@ async function revealAll(page) {
     .first()
     .innerText();
   results.push(`explorer layer updated: ${layer.includes("Browser")}`);
+  await page.screenshot({ path: path.join(outDir, "lab-desktop.png"), fullPage: true });
+  await context.close();
+}
 
-  // Inquiry form validation
+// Inquiry form
+{
+  const { context, page } = await newPage({ width: 1440, height: 1000 });
+  await page.goto(`${base}/contact`, { waitUntil: "networkidle" });
   await page.locator("#contact").scrollIntoViewIfNeeded();
   await page.getByRole("button", { name: "Prepare inquiry" }).click();
   await page.waitForTimeout(300);
@@ -144,14 +155,14 @@ async function revealAll(page) {
   await page.getByRole("button", { name: "Prepare inquiry" }).click();
   await page.waitForTimeout(300);
   results.push(`draft state: ${await page.getByText("Your email draft is ready.").isVisible()}`);
-  await page.screenshot({ path: path.join(outDir, "home-form-draft.png") });
+  await page.screenshot({ path: path.join(outDir, "contact-form-draft.png") });
   await context.close();
 }
 
 // Projects index + filters
 {
   const { context, page } = await newPage({ width: 1440, height: 1000 });
-  const response = await page.goto(`${base}/projects`, { waitUntil: "networkidle" });
+  const response = await page.goto(`${base}/work`, { waitUntil: "networkidle" });
   results.push(`projects status ${response.status()}`);
   await revealAll(page);
   await page.screenshot({ path: path.join(outDir, "projects-desktop.png"), fullPage: true });
@@ -168,20 +179,38 @@ async function revealAll(page) {
 // Project detail
 {
   const { context, page } = await newPage({ width: 1440, height: 1000 });
-  const response = await page.goto(`${base}/projects/logistics-website`, { waitUntil: "networkidle" });
+  const response = await page.goto(`${base}/work/logistics-website`, { waitUntil: "networkidle" });
   results.push(`detail status ${response.status()}`);
   await revealAll(page);
   await page.screenshot({ path: path.join(outDir, "project-detail.png"), fullPage: true });
   results.push(`detail h1: ${await page.locator("h1").first().innerText()}`);
-  const nextHref = await page.locator('a[href^="/projects/"]').last().getAttribute("href");
+  const nextHref = await page.locator('a[href^="/work/"]').last().getAttribute("href");
   results.push(`next project href: ${nextHref}`);
+  await context.close();
+}
+
+// Dedicated pages
+{
+  const { context, page } = await newPage({ width: 1440, height: 900 });
+  for (const route of [
+    "/about",
+    "/skills",
+    "/experience",
+    "/work",
+    "/lab",
+    "/services",
+    "/contact",
+  ]) {
+    const response = await page.goto(`${base}${route}`, { waitUntil: "networkidle" });
+    results.push(`${route} status ${response.status()}`);
+  }
   await context.close();
 }
 
 // 404
 {
   const { context, page } = await newPage({ width: 1440, height: 900 });
-  const response = await page.goto(`${base}/projects/does-not-exist`, { waitUntil: "networkidle" });
+  const response = await page.goto(`${base}/work/does-not-exist`, { waitUntil: "networkidle" });
   results.push(`404 status ${response.status()}`);
   results.push(`404 copy: ${await page.getByText("This page is not part of the build.").isVisible()}`);
   await page.screenshot({ path: path.join(outDir, "not-found.png") });
@@ -202,6 +231,27 @@ async function revealAll(page) {
   await page.keyboard.press("Escape");
   await page.waitForTimeout(300);
   results.push(`mobile menu closed: ${!(await page.locator("#mobile-navigation").isVisible())}`);
+
+  for (const route of [
+    "/",
+    "/about",
+    "/skills",
+    "/experience",
+    "/work",
+    "/work/logistics-website",
+    "/lab",
+    "/services",
+    "/contact",
+  ]) {
+    await page.goto(`${base}${route}`, { waitUntil: "networkidle" });
+    const overflow = await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth,
+    );
+    results.push(`mobile overflow ${route}: ${overflow}`);
+  }
+
   await context.close();
 }
 

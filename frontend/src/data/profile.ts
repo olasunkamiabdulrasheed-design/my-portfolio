@@ -5,9 +5,9 @@ export const profile = {
   role: "Full-Stack Developer",
   headline: "Modern, scalable web applications.",
   shortBio:
-    "I build modern, scalable web applications using Django, Tailwind, and Python. Turning ideas into powerful digital solutions.",
+    "I build modern web and mobile applications with React, Next.js, TypeScript, Django, and Python.",
   bio: [
-    "Hi, I'm Eddie Mich — a full-stack developer with expertise in building modern web applications. I specialize in Django, Python, JavaScript, and Tailwind CSS.",
+    "Hi, I'm Eddie Mich — a full-stack developer building modern web and mobile applications. I work across React, Next.js, TypeScript, Django, Python, and Tailwind CSS, with React Native and Expo for mobile.",
     "I love turning complex problems into simple, beautiful, and intuitive designs. My work sits where interface craft, application logic, and clear product thinking meet.",
   ],
   quote: "Code is poetry. Build something people need.",

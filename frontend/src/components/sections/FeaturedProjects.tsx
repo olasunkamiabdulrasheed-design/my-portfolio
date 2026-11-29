@@ -5,14 +5,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { projects } from "@/data/projects";
 
-const spans = [
-  "lg:col-span-7",
-  "lg:col-span-5",
-  "lg:col-span-5",
-  "lg:col-span-7",
-  "lg:col-span-6",
-  "lg:col-span-6",
-];
+const spans = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-12"];
+const featured = projects.slice(0, 3);
 
 export function FeaturedProjects() {
   return (
@@ -26,26 +20,26 @@ export function FeaturedProjects() {
           <Reveal>
             <SectionHeading
               id="projects-heading"
-              eyebrow="04 / Featured projects"
+              eyebrow="04 / Featured work"
               title={
                 <>
                   Selected work,{" "}
                   <span className="text-gradient">honestly framed.</span>
                 </>
               }
-              description="Six projects from the source portfolio. Each case study separates the reported scope from the details that still need documentation."
+              description="Three selected projects from a larger archive. Each case study separates the reported scope from the details that still need documentation."
             />
           </Reveal>
           <Reveal delay={0.08}>
-            <ButtonLink href="/projects" variant="secondary">
-              All projects
+            <ButtonLink href="/work" variant="secondary">
+              Explore all work
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>
           </Reveal>
         </div>
 
         <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-12">
-          {projects.map((project, index) => (
+          {featured.map((project, index) => (
             <Reveal
               key={project.slug}
               className={spans[index]}
@@ -66,8 +60,8 @@ export function FeaturedProjects() {
               Project summaries and screenshots come from the original portfolio.
               Live demos, repositories, and outcome metrics were not provided.
             </p>
-            <span className="shrink-0 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-muted/60">
-              06 projects / source archive
+                          <span className="shrink-0 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-muted/60">
+              03 of 06 / source archive
             </span>
           </div>
         </Reveal>

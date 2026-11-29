@@ -139,7 +139,7 @@ export function Terminal() {
           break;
         }
         push("accent", `Opening ${project.title}...`);
-        router.push(`/projects/${project.slug}`);
+        router.push(`/work/${project.slug}`);
         break;
       }
       case "contact":

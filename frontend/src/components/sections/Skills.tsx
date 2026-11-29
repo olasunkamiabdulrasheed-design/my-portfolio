@@ -5,6 +5,7 @@ import {
   GitBranch,
   Layers3,
   Server,
+  Smartphone,
   Sparkles,
 } from "lucide-react";
 import Link from "next/link";
@@ -16,6 +17,7 @@ import {
   serviceGroups,
   skillGroups,
 } from "@/data/skills";
+import { cn } from "@/lib/utils";
 import type { IconKey } from "@/types";
 
 const icons: Record<IconKey, typeof Code2> = {
@@ -25,14 +27,18 @@ const icons: Record<IconKey, typeof Code2> = {
   git: GitBranch,
   layers: Layers3,
   sparkles: Sparkles,
+  smartphone: Smartphone,
 };
 
-export function Skills() {
+export function Skills({ full = false }: { full?: boolean }) {
   return (
     <section
       id="skills"
       aria-label="Skills and services"
-      className="section-pad border-t border-line/60"
+      className={cn(
+        "section-pad border-t border-line/60",
+        full && "mode-static",
+      )}
     >
       <div className="page-shell recruiter-only">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">

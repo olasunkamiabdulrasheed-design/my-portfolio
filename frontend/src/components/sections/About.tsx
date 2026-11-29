@@ -43,18 +43,18 @@ export function About() {
               </div>
               <div className="rounded-2xl border border-line/80 bg-white/[0.025] p-4">
                 <p className="eyebrow">Interface</p>
-                <p className="mt-2 text-sm font-medium text-white/80">Tailwind CSS</p>
+                <p className="mt-2 text-sm font-medium text-white/80">React / Tailwind</p>
               </div>
               <div className="rounded-2xl border border-line/80 bg-white/[0.025] p-4">
                 <p className="eyebrow">Application</p>
-                <p className="mt-2 text-sm font-medium text-white/80">Django / Python</p>
+                <p className="mt-2 text-sm font-medium text-white/80">Django / DRF</p>
               </div>
             </div>
           </Reveal>
 
           <Reveal delay={0.12}>
             <a
-              href="#contact"
+              href="/contact"
               className="group mt-6 inline-flex items-center gap-2 text-sm font-medium text-white/65 transition hover:text-white"
             >
               Start a conversation

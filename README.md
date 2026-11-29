@@ -1,6 +1,6 @@
 # Eddie Mich — Portfolio
 
-A premium, dark, engineering-focused portfolio for **Eddie Mich**, built as a
+A multi-page, dark engineering portfolio for **Eddie Mich**, built as a
 static-first Next.js application. Phase 1 is frontend only; the Django REST API
 and PostgreSQL database are planned for Phase 2.
 
@@ -13,6 +13,22 @@ and PostgreSQL database are planned for Phase 2.
 - Lucide icons
 - No animation framework — reveals and menu transitions are CSS + IntersectionObserver
 
+## Pages
+
+| Route | Purpose |
+|---|---|
+| `/` | Concise overview with featured work, lab preview, and contact CTA |
+| `/about` | Background, working principles, and engineering mindset |
+| `/skills` | Full technical profile grouped by frontend, mobile, backend, databases, and tools |
+| `/experience` | Project-led engineering record and delivery approach |
+| `/work` | Complete verified project directory plus the unverified inventory |
+| `/work/[slug]` | Individual project case study with per-project stack and links |
+| `/lab` | Interactive terminal and architecture explorer |
+| `/services` | Service shapes, delivery process, and inquiry path |
+| `/contact` | Contact details and the validated inquiry form |
+
+Legacy `/projects` URLs permanently redirect to `/work`.
+
 ## Project structure
 
 ```text
@@ -23,7 +39,7 @@ and PostgreSQL database are planned for Phase 2.
 │   └── src/
 │       ├── app/              # Routes, metadata, sitemap, robots, error states
 │       ├── components/       # layout, sections, projects, ui
-│       ├── data/             # Typed content (project/profile/skill/experience)
+│       ├── data/             # Typed content (projects/profile/skill/experience)
 │       ├── hooks/            # Recruiter/client mode provider
 │       ├── lib/              # Content adapter, validation, utilities
 │       └── types/            # Shared TypeScript contracts
@@ -34,6 +50,24 @@ and PostgreSQL database are planned for Phase 2.
 The content layer (`src/lib/content.ts`) is async even though it currently reads
 local data. That lets Phase 2 replace the function bodies with Django API calls
 without changing page or component contracts.
+
+## Editing projects and links
+
+All project content lives in **`frontend/src/data/projects.ts`**.
+
+- `projects` — projects with enough verified source material for a case study.
+  Each entry has its own `stack` (`frontend`, `backend`, `database`,
+  `integrations`), `role`, `status`, `links` (`live`, `repo`, `extra`), and
+  `architecture` nodes.
+- `projectInventory` — named projects from the brief that still need source
+  details. They are listed on `/work` but no description, stack, role, or URL is
+  invented for them.
+
+To publish a missing URL, set `links.live` or `links.repo` to a validated https
+URL. To add an inventory project as a full case study, move it into `projects`
+with verified content and add its screenshot to `public/images/projects/` plus
+`src/data/image-manifest.json`. The UI shows “needs your input” when a link is
+absent.
 
 ## Getting started
 
@@ -84,16 +118,17 @@ Optional overrides:
 - `QA_BASE_URL` — target server, default `http://localhost:3000`.
 - `QA_OUT_DIR` — screenshot directory, default the OS temp folder.
 
-The suite checks navigation, mode switching, the terminal, the architecture
-explorer, form validation and draft state, project filtering, the 404 page,
-mobile navigation, internal anchors, and captures screenshots. The deliberate
-request to `/projects/does-not-exist` is expected to return HTTP 404 and to log
-one resource error.
+The suite checks every page status, project filtering, the lab terminal and
+architecture explorer, contact form validation and draft state, mobile
+navigation, mobile overflow on every route, internal anchors, and captures
+screenshots. The deliberate request to `/work/does-not-exist` is expected to
+return HTTP 404 and log one resource error.
 
 ## Content and honesty rules
 
-- Project information comes from the original portfolio: six projects with
-  screenshots and one-line summaries.
+- Six projects from the original portfolio have screenshots and reported stacks.
+- Projects named in the current brief but without verified source material are
+  listed in the inventory and marked for input.
 - Live URLs, repository URLs, employment history, social profiles, and outcome
   metrics were **not** provided. The interface marks these as unavailable rather
   than inventing them.
@@ -110,10 +145,3 @@ Next.js):
 3. Build with `npm run build`; serve with `npm run start`.
 
 The site is fully static at request time except for Next.js image optimization.
-
-## Legacy files
-
-`src/` still contains the original static HTML portfolio and its unoptimized
-images. It is kept as a reference and is not part of the build. The root
-`node_modules/` is still tracked from the original repository history; removing
-it from Git is a separate cleanup step that does not affect this application.

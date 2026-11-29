@@ -189,6 +189,14 @@ html[data-mode="client"] .recruiter-only {
   display: none;
 }
 
+html[data-mode="client"] .mode-static .recruiter-only {
+  display: block;
+}
+
+html[data-mode="client"] .mode-static .client-only {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

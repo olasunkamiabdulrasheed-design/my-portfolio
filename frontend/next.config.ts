@@ -9,6 +9,16 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      { source: "/projects", destination: "/work", permanent: true },
+      {
+        source: "/projects/:slug",
+        destination: "/work/:slug",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

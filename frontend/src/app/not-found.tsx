@@ -28,7 +28,7 @@ export default function NotFound() {
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Back to home
             </ButtonLink>
-            <ButtonLink href="/projects" variant="secondary">
+            <ButtonLink href="/work" variant="secondary">
               Browse projects
             </ButtonLink>
           </div>
