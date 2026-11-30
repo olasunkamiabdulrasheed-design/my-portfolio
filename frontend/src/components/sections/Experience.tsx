@@ -14,6 +14,7 @@ import {
   experience,
   experiencePlaceholder,
 } from "@/data/experience";
+import type { ExperienceEntry } from "@/types";
 
 const deliverySteps = [
   {
@@ -30,7 +31,13 @@ const deliverySteps = [
   },
 ];
 
-export function Experience({ standalone = false }: { standalone?: boolean }) {
+export function Experience({
+  standalone = false,
+  entries = experience,
+}: {
+  standalone?: boolean;
+  entries?: ExperienceEntry[];
+}) {
   return (
     <section
       id="experience"
@@ -82,7 +89,7 @@ export function Experience({ standalone = false }: { standalone?: boolean }) {
             />
 
             <div className="space-y-7">
-              {experience.map((entry, index) => (
+              {entries.map((entry, index) => (
                 <Reveal key={`${entry.period}-${entry.role}`} delay={0.04 * index}>
                   <article className="relative pl-8">
                     <span

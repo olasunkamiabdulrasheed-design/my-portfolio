@@ -18,7 +18,7 @@ import {
   stackApproach,
 } from "@/data/skills";
 import { cn } from "@/lib/utils";
-import type { IconKey } from "@/types";
+import type { IconKey, SkillGroup } from "@/types";
 
 const icons: Record<IconKey, typeof Code2> = {
   code: Code2,
@@ -33,9 +33,11 @@ const icons: Record<IconKey, typeof Code2> = {
 export function Skills({
   full = false,
   standalone = false,
+  groups = skillGroups,
 }: {
   full?: boolean;
   standalone?: boolean;
+  groups?: SkillGroup[];
 }) {
   return (
     <section
@@ -72,7 +74,7 @@ export function Skills({
         )}
 
         <div className={cn("grid gap-3 md:grid-cols-2", !standalone && "mt-12")}>
-          {skillGroups.map((group, index) => {
+          {groups.map((group, index) => {
             const Icon = icons[group.icon];
             return (
               <Reveal key={group.id} delay={0.04 * index}>

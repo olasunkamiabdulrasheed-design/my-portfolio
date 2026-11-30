@@ -4,23 +4,28 @@ import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ProjectCard } from "@/components/ui/ProjectCard";
-import { projects } from "@/data/projects";
+import type { Project } from "@/types";
 import { cn } from "@/lib/utils";
 
-const categories = [
-  "All",
-  ...Array.from(new Set(projects.map((project) => project.category.split(" / ")[0]))),
-];
-
-export function ProjectsExplorer() {
+export function ProjectsExplorer({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState("All");
+
+  const categories = useMemo(
+    () => [
+      "All",
+      ...Array.from(
+        new Set(projects.map((project) => project.category.split(" / ")[0])),
+      ),
+    ],
+    [projects],
+  );
 
   const filtered = useMemo(
     () =>
       filter === "All"
         ? projects
         : projects.filter((project) => project.category.startsWith(filter)),
-    [filter],
+    [filter, projects],
   );
 
   return (

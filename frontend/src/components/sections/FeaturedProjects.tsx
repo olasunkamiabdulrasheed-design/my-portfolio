@@ -3,12 +3,12 @@ import { ButtonLink } from "@/components/ui/Button";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { projects } from "@/data/projects";
+import type { Project } from "@/types";
 
 const spans = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-12"];
-const featured = projects.slice(0, 3);
 
-export function FeaturedProjects() {
+export function FeaturedProjects({ projects }: { projects: Project[] }) {
+  const featured = projects.slice(0, 3);
   return (
     <section
       id="projects"

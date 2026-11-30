@@ -9,7 +9,13 @@ import type { ImageAsset } from "@/types";
 
 const logo = (imageManifest as Record<string, ImageAsset>).logo;
 
-export function About() {
+export function About({
+  location = profile.location,
+  bio = [...profile.bio],
+}: {
+  location?: string;
+  bio?: string[];
+}) {
   return (
     <section
       id="about"
@@ -36,7 +42,7 @@ export function About() {
             <div className="mt-9 grid grid-cols-2 gap-3">
               <div className="rounded-2xl border border-line/80 bg-white/[0.025] p-4">
                 <p className="eyebrow">Based</p>
-                <p className="mt-2 text-sm font-medium text-white/80">{profile.location}</p>
+                <p className="mt-2 text-sm font-medium text-white/80">{location}</p>
               </div>
               <div className="rounded-2xl border border-line/80 bg-white/[0.025] p-4">
                 <p className="eyebrow">Focus</p>
@@ -71,10 +77,10 @@ export function About() {
           <Reveal>
             <div className="panel rounded-[1.6rem] p-6 sm:p-8">
               <p className="text-lg leading-8 text-white/78 sm:text-xl sm:leading-9">
-                {profile.bio[0]}
+                {bio[0]}
               </p>
               <p className="mt-4 text-base leading-7 text-muted">
-                {profile.bio[1]}
+                {bio[1]}
               </p>
 
               <blockquote className="mt-7 border-l border-accent/50 pl-5">

@@ -4,14 +4,18 @@ import { FeaturedProjects } from "@/components/sections/FeaturedProjects";
 import { Hero } from "@/components/sections/Hero";
 import { LabPreview } from "@/components/sections/LabPreview";
 import { SkillsPreview } from "@/components/sections/SkillsPreview";
+import { getProjects } from "@/lib/content";
 
-export default function HomePage() {
+export const revalidate = 60;
+
+export default async function HomePage() {
+  const projects = await getProjects();
   return (
     <>
       <Hero />
       <AboutPreview />
       <SkillsPreview />
-      <FeaturedProjects />
+      <FeaturedProjects projects={projects} />
       <LabPreview />
       <ContactCta />
     </>

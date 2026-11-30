@@ -6,7 +6,8 @@ import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
-import { projectInventory, projects } from "@/data/projects";
+import { projectInventory } from "@/data/projects";
+import { getProjects } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -15,7 +16,10 @@ export const metadata: Metadata = {
     "Verified projects by Eddie Mich with reported stacks, case studies, and an inventory of projects still awaiting source details.",
 };
 
-export default function WorkPage() {
+export const revalidate = 60;
+
+export default async function WorkPage() {
+  const projects = await getProjects();
   const categoryCount = new Set(
     projects.map((project) => project.category.split(" / ")[0]),
   ).size;
@@ -73,7 +77,7 @@ export default function WorkPage() {
 
       <section className="pb-16 sm:pb-20" aria-label="Verified project index">
         <div className="page-shell">
-          <ProjectsExplorer />
+          <ProjectsExplorer projects={projects} />
         </div>
       </section>
 

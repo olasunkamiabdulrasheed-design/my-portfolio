@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { About } from "@/components/sections/About";
 import { PageHero } from "@/components/ui/PageHero";
+import { getPublicProfile } from "@/lib/content";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "About",
@@ -9,7 +12,8 @@ export const metadata: Metadata = {
     "Eddie Mich is a full-stack developer working across React, Next.js, Django, Python, and Tailwind CSS.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { location, bio } = await getPublicProfile();
   return (
     <>
       <PageHero
@@ -22,7 +26,7 @@ export default function AboutPage() {
         }
         description="A full-stack developer focused on building useful, well-structured web applications. This page covers the background, working principles, and the engineering mindset behind the work."
       />
-      <About />
+      <About location={location} bio={bio} />
     </>
   );
 }
