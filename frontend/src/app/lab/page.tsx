@@ -4,6 +4,7 @@ import { PageHero } from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "Engineering Lab",
+  alternates: { canonical: "/lab" },
   description:
     "Eddie Mich's engineering lab: an interactive terminal and architecture explorer built over the portfolio's local content layer.",
 };

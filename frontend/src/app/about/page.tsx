@@ -4,6 +4,7 @@ import { PageHero } from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "About",
+  alternates: { canonical: "/about" },
   description:
     "Eddie Mich is a full-stack developer working across React, Next.js, Django, Python, and Tailwind CSS.",
 };

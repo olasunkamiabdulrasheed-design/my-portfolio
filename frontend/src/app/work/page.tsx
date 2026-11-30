@@ -10,6 +10,7 @@ import { projectInventory, projects } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Work",
+  alternates: { canonical: "/work" },
   description:
     "Verified projects by Eddie Mich with reported stacks, case studies, and an inventory of projects still awaiting source details.",
 };

@@ -8,6 +8,7 @@ import { serviceGroups } from "@/data/skills";
 
 export const metadata: Metadata = {
   title: "Services",
+  alternates: { canonical: "/services" },
   description:
     "Product types Eddie Mich can help build: commerce storefronts, operational dashboards, booking sites, and portfolio or brand sites.",
 };

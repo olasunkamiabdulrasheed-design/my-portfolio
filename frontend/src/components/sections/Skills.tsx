@@ -30,7 +30,13 @@ const icons: Record<IconKey, typeof Code2> = {
   smartphone: Smartphone,
 };
 
-export function Skills({ full = false }: { full?: boolean }) {
+export function Skills({
+  full = false,
+  standalone = false,
+}: {
+  full?: boolean;
+  standalone?: boolean;
+}) {
   return (
     <section
       id="skills"
@@ -41,29 +47,31 @@ export function Skills({ full = false }: { full?: boolean }) {
       )}
     >
       <div className="page-shell recruiter-only">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <Reveal>
-            <SectionHeading
-              id="skills-heading"
-              eyebrow="02 / Technical skills"
-              title={
-                <>
-                  Tools I use to{" "}
-                  <span className="text-gradient">make it real.</span>
-                </>
-              }
-              description="A focused working stack, presented without arbitrary proficiency scores."
-            />
-          </Reveal>
-          <Reveal delay={0.08}>
-            <p className="max-w-xs text-sm leading-6 text-muted lg:text-right">
-              The through-line is simple: structure the problem, build the core
-              flow, then refine the interface until it feels inevitable.
-            </p>
-          </Reveal>
-        </div>
+        {standalone ? null : (
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <Reveal>
+              <SectionHeading
+                id="skills-heading"
+                eyebrow="02 / Technical skills"
+                title={
+                  <>
+                    Tools I use to{" "}
+                    <span className="text-gradient">make it real.</span>
+                  </>
+                }
+                description="A focused working stack, presented without arbitrary proficiency scores."
+              />
+            </Reveal>
+            <Reveal delay={0.08}>
+              <p className="max-w-xs text-sm leading-6 text-muted lg:text-right">
+                The through-line is simple: structure the problem, build the core
+                flow, then refine the interface until it feels inevitable.
+              </p>
+            </Reveal>
+          </div>
+        )}
 
-        <div className="mt-12 grid gap-3 md:grid-cols-2">
+        <div className={cn("grid gap-3 md:grid-cols-2", !standalone && "mt-12")}>
           {skillGroups.map((group, index) => {
             const Icon = icons[group.icon];
             return (
@@ -119,29 +127,31 @@ export function Skills({ full = false }: { full?: boolean }) {
       </div>
 
       <div className="page-shell client-only">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <Reveal>
-            <SectionHeading
-              id="services-heading"
-              eyebrow="02 / Services"
-              title={
-                <>
-                  What I can help you{" "}
-                  <span className="text-gradient">build.</span>
-                </>
-              }
-              description="Four product shapes represented in the project archive. Each one is documented as a case study with its reported stack and open items."
-            />
-          </Reveal>
-          <Reveal delay={0.08}>
-            <p className="max-w-xs text-sm leading-6 text-muted lg:text-right">
-              If your product fits one of these shapes, the fastest next step is
-              a short conversation about the problem and its constraints.
-            </p>
-          </Reveal>
-        </div>
+        {standalone ? null : (
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <Reveal>
+              <SectionHeading
+                id="services-heading"
+                eyebrow="02 / Services"
+                title={
+                  <>
+                    What I can help you{" "}
+                    <span className="text-gradient">build.</span>
+                  </>
+                }
+                description="Four product shapes represented in the project archive. Each one is documented as a case study with its reported stack and open items."
+              />
+            </Reveal>
+            <Reveal delay={0.08}>
+              <p className="max-w-xs text-sm leading-6 text-muted lg:text-right">
+                If your product fits one of these shapes, the fastest next step is
+                a short conversation about the problem and its constraints.
+              </p>
+            </Reveal>
+          </div>
+        )}
 
-        <div className="mt-12 grid gap-3 md:grid-cols-2">
+        <div className={cn("grid gap-3 md:grid-cols-2", !standalone && "mt-12")}>
           {serviceGroups.map((group, index) => {
             const Icon = icons[group.icon];
             return (
@@ -187,7 +197,7 @@ export function Skills({ full = false }: { full?: boolean }) {
               </p>
             </div>
             <Link
-              href="/#contact"
+              href="/contact"
               className="inline-flex items-center gap-2 text-sm font-medium text-white transition hover:text-accent-soft"
             >
               Start a conversation

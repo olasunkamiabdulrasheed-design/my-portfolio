@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -53,7 +54,7 @@ export function About() {
           </Reveal>
 
           <Reveal delay={0.12}>
-            <a
+            <Link
               href="/contact"
               className="group mt-6 inline-flex items-center gap-2 text-sm font-medium text-white/65 transition hover:text-white"
             >
@@ -62,7 +63,7 @@ export function About() {
                 className="h-4 w-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
-            </a>
+            </Link>
           </Reveal>
         </div>
 
@@ -140,7 +141,7 @@ export function About() {
 
           <Reveal delay={0.16}>
             <div className="flex flex-col gap-4 rounded-2xl border border-line/80 bg-white/[0.02] p-4 sm:flex-row sm:items-center">
-              <span className="flex h-14 w-14 min-w-0 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1.5">
+              <span className="flex h-14 w-14 min-w-0 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-white/[0.05] p-2">
                 <Image
                   src={logo.src}
                   alt="Eddie Mich original brand mark"

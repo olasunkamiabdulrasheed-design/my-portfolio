@@ -214,7 +214,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
             <Reveal delay={0.12}>
               <div className="mt-6 flex flex-wrap gap-2">
-                <ButtonLink href="/#contact" size="sm">
+                <ButtonLink href="/contact" size="sm">
                   Discuss similar work
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </ButtonLink>

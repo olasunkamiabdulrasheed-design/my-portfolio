@@ -4,6 +4,7 @@ import { PageHero } from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "Experience",
+  alternates: { canonical: "/experience" },
   description:
     "Eddie Mich's project-led engineering record, contributions, and delivery approach.",
 };
@@ -21,7 +22,7 @@ export default function ExperiencePage() {
         }
         description="Verified project work and contributions, kept separate from employment details that were not documented in the source portfolio. Switch views to see the delivery approach."
       />
-      <Experience />
+      <Experience standalone />
     </>
   );
 }

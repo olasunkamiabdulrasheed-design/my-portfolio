@@ -13,37 +13,44 @@ import { StatusPill } from "@/components/ui/StatusPill";
 import { profile } from "@/data/profile";
 import { useMode } from "@/hooks/useMode";
 
-export function Contact() {
+export function Contact({ standalone = false }: { standalone?: boolean }) {
   const { mode } = useMode();
   const isRecruiter = mode === "recruiter";
 
   return (
     <section
       id="contact"
-      aria-labelledby="contact-heading"
+      aria-labelledby={standalone ? undefined : "contact-heading"}
+      aria-label={standalone ? "Contact and project inquiry" : undefined}
       className="section-pad scroll-mt-24 border-t border-line/60"
     >
       <div className="page-shell">
         <div className="grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
           <div>
-            <Reveal>
-              <p className="eyebrow">06 / Contact</p>
-              <h2
-                id="contact-heading"
-                className="mt-4 max-w-xl text-4xl font-semibold leading-[0.98] text-white sm:text-5xl lg:text-6xl"
-              >
-                Let&apos;s build something{" "}
-                <span className="text-gradient">that earns its place.</span>
-              </h2>
-              <p className="mt-5 max-w-lg text-base leading-7 text-muted">
-                {isRecruiter
-                  ? "Hiring for a full-stack role or a focused product team? Share the context, the stack, and what success looks like."
-                  : "Have a product, workflow, or interface that needs to become real? Share the problem, the constraints, and where you want to go."}
-              </p>
-            </Reveal>
+            {standalone ? null : (
+              <Reveal>
+                <p className="eyebrow">06 / Contact</p>
+                <h2
+                  id="contact-heading"
+                  className="mt-4 max-w-xl text-4xl font-semibold leading-[0.98] text-white sm:text-5xl lg:text-6xl"
+                >
+                  Let&apos;s build something{" "}
+                  <span className="text-gradient">that earns its place.</span>
+                </h2>
+                <p className="mt-5 max-w-lg text-base leading-7 text-muted">
+                  {isRecruiter
+                    ? "Hiring for a full-stack role or a focused product team? Share the context, the stack, and what success looks like."
+                    : "Have a product, workflow, or interface that needs to become real? Share the problem, the constraints, and where you want to go."}
+                </p>
+              </Reveal>
+            )}
 
-            <Reveal delay={0.08}>
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Reveal delay={standalone ? 0 : 0.08}>
+              <div
+                className={`flex flex-wrap items-center gap-3 ${
+                  standalone ? "" : "mt-7"
+                }`}
+              >
                 <StatusPill label={profile.availability} />
                 <span className="inline-flex items-center gap-1.5 text-xs text-muted">
                   <MapPin className="h-3.5 w-3.5" aria-hidden="true" />

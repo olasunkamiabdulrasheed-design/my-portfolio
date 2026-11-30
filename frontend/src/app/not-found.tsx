@@ -34,7 +34,7 @@ export default function NotFound() {
           </div>
           <p className="mt-8 text-xs text-muted/60">
             Looking for something specific?{" "}
-            <Link href="/#contact" className="text-accent-soft hover:underline">
+            <Link href="/contact" className="text-accent-soft hover:underline">
               Start a conversation
             </Link>
             .

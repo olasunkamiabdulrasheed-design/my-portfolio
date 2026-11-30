@@ -17,7 +17,7 @@ export function Footer() {
         <div className="grid gap-12 py-16 lg:grid-cols-[1.4fr_0.7fr_0.8fr_1fr] lg:py-20">
           <div>
             <div className="flex items-center gap-3">
-              <span className="flex h-12 w-12 min-w-0 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white">
+              <span className="flex h-12 w-12 min-w-0 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/[0.05] p-1.5">
                 <Image
                   src={logo.src}
                   alt="Eddie Mich original brand mark"

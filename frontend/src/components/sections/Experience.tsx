@@ -30,7 +30,7 @@ const deliverySteps = [
   },
 ];
 
-export function Experience() {
+export function Experience({ standalone = false }: { standalone?: boolean }) {
   return (
     <section
       id="experience"
@@ -40,22 +40,28 @@ export function Experience() {
       <div className="page-shell recruiter-only">
         <div className="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <Reveal>
-              <SectionHeading
-                id="experience-heading"
-                eyebrow="03 / Engineering experience"
-                title={
-                  <>
-                    A project-led{" "}
-                    <span className="text-gradient">engineering record.</span>
-                  </>
-                }
-                description="The source portfolio did not include an employment timeline, so this section separates verified project work from information still needed."
-              />
-            </Reveal>
+            {standalone ? null : (
+              <Reveal>
+                <SectionHeading
+                  id="experience-heading"
+                  eyebrow="03 / Engineering experience"
+                  title={
+                    <>
+                      A project-led{" "}
+                      <span className="text-gradient">engineering record.</span>
+                    </>
+                  }
+                  description="The source portfolio did not include an employment timeline, so this section separates verified project work from information still needed."
+                />
+              </Reveal>
+            )}
 
             <Reveal delay={0.08}>
-              <div className="mt-8 rounded-2xl border border-dashed border-line bg-white/[0.02] p-5">
+              <div
+                className={`rounded-2xl border border-dashed border-line bg-white/[0.02] p-5 ${
+                  standalone ? "" : "mt-8"
+                }`}
+              >
                 <div className="flex items-center gap-2 text-accent-soft">
                   <CircleAlert className="h-4 w-4" aria-hidden="true" />
                   <p className="font-mono text-[0.58rem] uppercase tracking-[0.16em]">
@@ -191,22 +197,28 @@ export function Experience() {
       <div className="page-shell client-only">
         <div className="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <Reveal>
-              <SectionHeading
-                id="delivery-heading"
-                eyebrow="03 / Delivery approach"
-                title={
-                  <>
-                    How the work{" "}
-                    <span className="text-gradient">gets delivered.</span>
-                  </>
-                }
-                description="A simple, project-led process: understand the problem, build the core flow, then refine the interface. No inflated timelines or invented metrics."
-              />
-            </Reveal>
+            {standalone ? null : (
+              <Reveal>
+                <SectionHeading
+                  id="delivery-heading"
+                  eyebrow="03 / Delivery approach"
+                  title={
+                    <>
+                      How the work{" "}
+                      <span className="text-gradient">gets delivered.</span>
+                    </>
+                  }
+                  description="A simple, project-led process: understand the problem, build the core flow, then refine the interface. No inflated timelines or invented metrics."
+                />
+              </Reveal>
+            )}
 
             <Reveal delay={0.08}>
-              <div className="mt-8 rounded-2xl border border-accent/20 bg-accent/[0.055] p-5">
+              <div
+                className={`rounded-2xl border border-accent/20 bg-accent/[0.055] p-5 ${
+                  standalone ? "" : "mt-8"
+                }`}
+              >
                 <p className="eyebrow text-accent-soft">First conversation</p>
                 <ul className="mt-4 space-y-2.5">
                   {[
@@ -227,7 +239,7 @@ export function Experience() {
                   ))}
                 </ul>
                 <Link
-                  href="/#contact"
+                  href="/contact"
                   className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-white transition hover:text-accent-soft"
                 >
                   Tell me what you are building

@@ -55,7 +55,10 @@ for (const [name, filename] of projectImages) {
   console.log(`optimized ${filename} -> ${manifest[name].width}x${manifest[name].height}`);
 }
 
-const logoInfo = await sharp(path.join(sourceDir, "logo.png"))
+const logoSvg = await sharp(path.join(sourceDir, "logo.png")).trim({ threshold: 30 });
+const trimmedLogo = await logoSvg.toBuffer();
+
+const logoInfo = await sharp(trimmedLogo)
   .resize(512, 512, { fit: "inside", withoutEnlargement: true })
   .webp({ quality: 88 })
   .toFile(path.join(brandDir, "eddie-mark.webp"));
@@ -64,7 +67,7 @@ manifest.logo = {
   src: "/images/brand/eddie-mark.webp",
   width: logoInfo.width,
   height: logoInfo.height,
-  blurDataURL: await blurDataUrl(path.join(sourceDir, "logo.png")),
+  blurDataURL: await blurDataUrl(trimmedLogo),
 };
 
 await writeFile(
@@ -90,9 +93,9 @@ const ogSvg = `
   <text x="72" y="128" fill="#a7a9b4" font-family="Arial, Helvetica, sans-serif" font-size="20" letter-spacing="6">EDDIE MICH / PORTFOLIO</text>
   <text x="72" y="282" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="104" font-weight="700" letter-spacing="-5">FULL-STACK</text>
   <text x="72" y="382" fill="#9a8cff" font-family="Arial, Helvetica, sans-serif" font-size="104" font-weight="700" letter-spacing="-5">ENGINEER.</text>
-  <text x="76" y="458" fill="#c9cad3" font-family="Arial, Helvetica, sans-serif" font-size="25">Django · Python · JavaScript · Tailwind CSS</text>
+  <text x="76" y="458" fill="#c9cad3" font-family="Arial, Helvetica, sans-serif" font-size="25">React · Next.js · TypeScript · Django · Python</text>
   <rect x="72" y="518" width="54" height="4" fill="#7c5cff"/>
-  <text x="72" y="566" fill="#8d8f9b" font-family="Arial, Helvetica, sans-serif" font-size="18">Modern, scalable web applications.</text>
+  <text x="72" y="566" fill="#8d8f9b" font-family="Arial, Helvetica, sans-serif" font-size="18">Modern web and mobile applications.</text>
   <text x="1128" y="566" fill="#8d8f9b" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="end">2026</text>
 </svg>`;
 

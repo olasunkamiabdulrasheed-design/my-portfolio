@@ -27,7 +27,7 @@ const jetbrainsMono = JetBrains_Mono({
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 const title = "Eddie Mich — Full-Stack Developer";
 const description =
-  "Eddie Mich is a full-stack developer building modern, scalable web applications with Django, Python, JavaScript, and Tailwind CSS.";
+  "Eddie Mich is a full-stack developer building modern web and mobile applications with React, Next.js, TypeScript, Django, and Python.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -42,9 +42,12 @@ export const metadata: Metadata = {
   keywords: [
     "Eddie Mich",
     "full-stack developer",
+    "React developer",
+    "Next.js developer",
+    "TypeScript",
     "Django developer",
     "Python developer",
-    "JavaScript",
+    "React Native",
     "Tailwind CSS",
     "software engineer portfolio",
   ],
@@ -90,6 +93,10 @@ const personJsonLd = {
   jobTitle: "Full-Stack Developer",
   email: `mailto:${profile.email}`,
   knowsAbout: [
+    "React",
+    "Next.js",
+    "TypeScript",
+    "React Native",
     "Django",
     "Python",
     "JavaScript",
