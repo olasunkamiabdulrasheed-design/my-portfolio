@@ -1,86 +1,87 @@
 # Eddie Mich — Portfolio
 
-A multi-page, dark engineering portfolio for **Eddie Mich**, built as a
-static-first Next.js application. Phase 1 is frontend only; the Django REST API
-and PostgreSQL database are planned for Phase 2.
+A full-stack portfolio for **Eddie Mich**: a Next.js frontend backed by a Django
+REST API and PostgreSQL, with content managed through Django Admin.
 
-## Stack
+- Frontend: [frontend/](frontend/) — Next.js 16, React 19, TypeScript, Tailwind CSS 4
+- Backend: [backend/](backend/) — Django 5.2, Django REST Framework, PostgreSQL
+- Legacy: [src/](src/) — the original static portfolio, preserved as reference
 
-- Next.js 16 (App Router)
-- React 19
-- TypeScript (strict)
-- Tailwind CSS 4
-- Lucide icons
-- No animation framework — reveals and menu transitions are CSS + IntersectionObserver
+## Features
 
-## Pages
-
-| Route | Purpose |
-|---|---|
-| `/` | Concise overview with featured work, lab preview, and contact CTA |
-| `/about` | Background, working principles, and engineering mindset |
-| `/skills` | Full technical profile grouped by frontend, mobile, backend, databases, and tools |
-| `/experience` | Project record, delivery approach, and engineering-practice areas |
-| `/work` | Complete verified project directory plus the unverified inventory |
-| `/work/[slug]` | Individual project case study with per-project stack and links |
-| `/lab` | Interactive terminal and architecture explorer |
-| `/services` | Service shapes, delivery process, engineering standards, and inquiry path |
-| `/contact` | Contact details and the validated inquiry form |
-
-Legacy `/projects` URLs permanently redirect to `/work`.
+- Multi-page portfolio: home, about, skills, experience, work, case studies,
+  services, engineering lab, and contact.
+- Projects, profile, skills, and experience are served by the Django API with a
+  typed frontend API layer and a local-content fallback.
+- Contact form saves inquiries to PostgreSQL; success is shown only after the
+  backend confirms the write.
+- Django Admin for managing all content without touching source code.
+- Recruiter/client view modes, interactive terminal, and architecture explorer.
+- Static-first rendering with ISR (60s revalidation), metadata, sitemap, robots,
+  JSON-LD, reduced-motion support, and accessible navigation.
 
 ## Project structure
 
 ```text
 .
-├── frontend/                 # Phase 1 application
-│   ├── public/               # Optimized project images, brand mark, OG image
+├── backend/                  # Django REST API
+│   ├── config/               # settings, URLs, WSGI/ASGI
+│   ├── apps/
+│   │   ├── core/             # pagination, errors, seed command
+│   │   ├── projects/         # Project, Category, Technology, ProjectLink
+│   │   ├── profile/          # Profile, Skill, Experience
+│   │   └── inquiries/        # Inquiry (contact submissions)
+│   ├── requirements.txt
+│   └── README.md
+├── frontend/                 # Next.js application
+│   ├── public/               # Optimized images, brand mark, OG image
 │   ├── scripts/              # Image optimization and browser QA
 │   └── src/
 │       ├── app/              # Routes, metadata, sitemap, robots, error states
 │       ├── components/       # layout, sections, projects, ui
-│       ├── data/             # Typed content (projects/profile/skill/experience)
+│       ├── data/             # Typed local fallback content
 │       ├── hooks/            # Recruiter/client mode provider
-│       ├── lib/              # Content adapter, validation, utilities
+│       ├── lib/              # API layer, content adapter, validation
 │       └── types/            # Shared TypeScript contracts
 ├── docs/                     # Audit and review notes
+├── render.yaml               # Render Blueprint (API + PostgreSQL)
 └── src/                      # Legacy static portfolio (reference only)
 ```
 
-The content layer (`src/lib/content.ts`) is async even though it currently reads
-local data. That lets Phase 2 replace the function bodies with Django API calls
-without changing page or component contracts.
+## Local setup
 
-## Editing projects and links
+### Backend
 
-All project content lives in **`frontend/src/data/projects.ts`**.
+```bash
+cd backend
+python -m venv .venv
+# Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+python manage.py migrate
+python manage.py seed_portfolio      # optional verified starting content
+python manage.py createsuperuser
+python manage.py runserver           # http://localhost:8000
+```
 
-- `projects` — projects with enough verified source material for a case study.
-  Each entry has its own `stack` (`frontend`, `backend`, `database`,
-  `integrations`), `role`, `status`, `links` (`live`, `repo`, `extra`), and
-  `architecture` nodes.
-- `projectInventory` — named projects from the brief that still need source
-  details. They are listed on `/work` but no description, stack, role, or URL is
-  invented for them.
+See [backend/README.md](backend/README.md) for endpoints, admin, tests, and
+deployment details.
 
-To publish a missing URL, set `links.live` or `links.repo` to a validated https
-URL. To add an inventory project as a full case study, move it into `projects`
-with verified content and add its screenshot to `public/images/projects/` plus
-`src/data/image-manifest.json`. The UI shows “needs your input” when a link is
-absent.
-
-## Getting started
+### Frontend
 
 ```bash
 cd frontend
 npm install
-cp .env.example .env.local   # then set NEXT_PUBLIC_SITE_URL
-npm run dev
+cp .env.example .env.local
+# set NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
+npm run dev                          # http://localhost:3000
 ```
 
-Open `http://localhost:3000`.
+If `NEXT_PUBLIC_API_URL` is unset or the API is unreachable, the frontend falls
+back to the typed local content in `src/data/` and the contact form switches to a
+clearly labelled mailto draft — it never shows a fake success message.
 
-### Available scripts
+### Available frontend scripts
 
 | Script | Purpose |
 |---|---|
@@ -90,59 +91,63 @@ Open `http://localhost:3000`.
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript without emitting |
 | `npm run qa` | Browser QA suite against a running server |
-| `npm run optimize:images` | Regenerate WebP assets and the image manifest from `../src/img` |
+| `npm run optimize:images` | Regenerate WebP assets and the image manifest |
 
 ## Environment
 
-`NEXT_PUBLIC_SITE_URL` is used for canonical URLs, Open Graph, `sitemap.xml`, and
-`robots.txt`. It falls back to `http://localhost:3000`, so set it for any real
-deployment.
+**Frontend**
 
-## QA suite
+- `NEXT_PUBLIC_SITE_URL` — canonical URLs, Open Graph, `sitemap.xml`, `robots.txt`.
+- `NEXT_PUBLIC_API_URL` — Django API base, e.g. `http://localhost:8000/api/v1`.
 
-The QA script uses `playwright-core` with an installed Chrome or Edge. It does
-not download a browser.
+**Backend** — see `backend/.env.example`. At minimum set `DJANGO_SECRET_KEY`,
+`DJANGO_DEBUG=False`, `DJANGO_ALLOWED_HOSTS`, `DATABASE_URL`, and the CORS/CSRF
+origins in production. No real secrets are tracked.
+
+## Testing
+
+Backend:
+
+```bash
+cd backend
+python manage.py check
+python manage.py test
+```
+
+Frontend:
 
 ```bash
 cd frontend
+npm run typecheck
+npm run lint
 npm run build
-npm run start -- --port 3111
-
-# in another terminal
-QA_BASE_URL=http://localhost:3111 npm run qa
 ```
 
-Optional overrides:
+End-to-end integration was verified with the Django server running and the
+frontend built against it: projects, skills, about, and the contact submission
+(including focus management and the success state) all work with no console
+errors.
 
-- `CHROME_PATH` — full path to a Chrome/Edge executable.
-- `QA_BASE_URL` — target server, default `http://localhost:3000`.
-- `QA_OUT_DIR` — screenshot directory, default the OS temp folder.
+## Deployment
 
-The suite checks every page status, project filtering, the lab terminal and
-architecture explorer, contact form validation and draft state, mobile
-navigation, mobile overflow on every route, internal anchors, and captures
-screenshots. The deliberate request to `/work/does-not-exist` is expected to
-return HTTP 404 and log one resource error.
+Deployment order:
+
+1. Deploy the backend to Render using [render.yaml](render.yaml).
+2. Run migrations, seed content, and create the admin user.
+3. Set the frontend `NEXT_PUBLIC_API_URL` to the Render API URL.
+4. Deploy the frontend to Vercel with the `frontend` directory as the root.
+5. Verify the live API, admin, project pages, images, and contact form.
+
+Actual deployment requires account access and credentials; see the backend
+README for the exact remaining steps.
 
 ## Content and honesty rules
 
 - Six projects from the original portfolio have screenshots and reported stacks.
-- The confirmed tooling profile includes SQL, SQLite, MySQL, PostgreSQL, NoSQL, Git, GitHub, Docker, Postman, Vercel, and npm. Project stacks only include tools documented for that project.
-- Projects named in the current brief but without verified source material are
-  listed in the inventory and marked for input.
-- Live URLs, repository URLs, employment history, social profiles, and outcome
-  metrics were **not** provided. The interface marks these as unavailable rather
-  than inventing them.
-- `docs/AUDIT-001.md` records the source-site audit and the gaps that need owner
-  input before launch.
-
-## Deployment (Phase 1)
-
-Deploy `frontend/` as the project root on Vercel (or any Node host that supports
-Next.js):
-
-1. Set the project root directory to `frontend`.
-2. Set `NEXT_PUBLIC_SITE_URL` to the production domain.
-3. Build with `npm run build`; serve with `npm run start`.
-
-The site is fully static at request time except for Next.js image optimization.
+- Projects named in the brief but without verified source material are stored as
+  unpublished drafts in the backend and listed in the `/work` inventory. No
+  description, stack, role, URL, client, or outcome is invented.
+- Live URLs, repository URLs, employment history, and social profiles that were
+  not provided remain marked as unavailable.
+- `docs/AUDIT-001.md` records the source audit; `docs/REVIEW-001.md` holds the
+  frontend review rubric.
