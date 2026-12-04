@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { SafeImage } from "@/components/ui/SafeImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -161,8 +161,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <div className="page-shell">
           <Reveal>
             <div className="relative aspect-[16/9] overflow-hidden rounded-[1.6rem] border border-line/80 bg-panel-2">
-              <Image
+              <SafeImage
                 src={project.image.src}
+                fallbackSrc="/images/projects/portfolio.webp"
                 alt={`${project.title} project screenshot from the source portfolio`}
                 fill
                 priority

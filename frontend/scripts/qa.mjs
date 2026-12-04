@@ -268,6 +268,21 @@ async function revealAll(page) {
 {
   const { context, page } = await newPage({ width: 1440, height: 900 });
   await page.goto(base, { waitUntil: "networkidle" });
+  await revealAll(page);
+  const imageAudit = await page.locator("img").evaluateAll((nodes) =>
+    nodes.map((node) => ({
+      src: node.getAttribute("src") ?? "",
+      complete: node.complete,
+      naturalWidth: node.naturalWidth,
+      naturalHeight: node.naturalHeight,
+    })),
+  );
+  const brokenImages = imageAudit.filter(
+    (image) => !image.complete || image.naturalWidth === 0 || image.naturalHeight === 0,
+  );
+  results.push(
+    `broken images: ${brokenImages.length ? brokenImages.map((image) => image.src).join(", ") : "none"}`,
+  );
   const hrefs = await page.locator('a[href^="/"], a[href^="#"]').evaluateAll((nodes) =>
     Array.from(new Set(nodes.map((node) => node.getAttribute("href")))),
   );

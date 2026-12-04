@@ -1,7 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
+import { SafeImage } from "@/components/ui/SafeImage";
+import imageManifest from "@/data/image-manifest.json";
+import type { ImageAsset } from "@/types";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types";
 
@@ -12,6 +14,9 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, className, priority }: ProjectCardProps) {
+  const manifest = imageManifest as Record<string, ImageAsset>;
+  const fallbackImage = manifest.portfolio;
+
   return (
     <Link
       href={`/work/${project.slug}`}
@@ -22,8 +27,9 @@ export function ProjectCard({ project, className, priority }: ProjectCardProps) 
       aria-label={`View case study: ${project.title}`}
     >
       <div className="relative aspect-[16/10] overflow-hidden bg-panel-2">
-        <Image
+        <SafeImage
           src={project.image.src}
+          fallbackSrc={fallbackImage.src}
           alt={`${project.title} project screenshot`}
           fill
           priority={priority}
